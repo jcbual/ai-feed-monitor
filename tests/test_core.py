@@ -78,6 +78,13 @@ class FeedParserTests(unittest.TestCase):
 
         self.assertEqual(first, second)
 
+    def test_canonical_url_preserves_meaningful_query_parameters(self) -> None:
+        url = canonicalize_url(
+            "https://example.com/search?q=ai-news&page=2&utm_source=rss"
+        )
+
+        self.assertEqual(url, "https://example.com/search?q=ai-news&page=2")
+
     def test_item_key_uses_canonical_url_across_feeds(self) -> None:
         base = {
             "feed_url": "https://one.example/rss",
@@ -127,6 +134,37 @@ class FeedParserTests(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         self.assertTrue(all(len(chunk) <= 120 for chunk in chunks))
         self.assertTrue(set(chunks[0].split()) & set(chunks[1].split()))
+
+    def test_chunks_without_overlap_progresses(self) -> None:
+        text = " ".join(f"word{i}" for i in range(100))
+
+        chunks = chunk_text(text, 120, 0)
+
+        self.assertGreater(len(chunks), 1)
+        self.assertEqual(" ".join(chunks), text)
+
+    def test_rejects_html_page_masquerading_as_feed(self) -> None:
+        with self.assertRaisesRegex(Exception, "web page instead"):
+            parse_feed(
+                b"<!DOCTYPE html><html><body>Not a feed</body></html>",
+                "https://example.com/feed",
+            )
+
+    def test_rejects_json_feed_without_items(self) -> None:
+        with self.assertRaisesRegex(Exception, "items array"):
+            parse_feed(b'{"version": "1.1"}', "https://example.com/feed.json")
+
+    def test_invalid_rfc_and_iso_date_is_preserved(self) -> None:
+        feed = b"""<?xml version="1.0"?>
+        <rss><channel><item>
+          <title>Unknown date</title>
+          <link>https://example.com/date</link>
+          <pubDate>not-a-real-date</pubDate>
+        </item></channel></rss>"""
+
+        items = parse_feed(feed, "https://example.com/feed")
+
+        self.assertEqual(items[0].published_at, "not-a-real-date")
 
     def test_builds_ai_ready_item_from_feed_fallback(self) -> None:
         item = FeedItem(

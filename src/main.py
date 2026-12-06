@@ -148,6 +148,8 @@ async def main() -> None:
 
                 unique_items: list[FeedItem] = []
                 run_keys: set[str] = set()
+                duplicates_skipped = 0
+                previously_seen_skipped = 0
                 for item in sorted(
                     feed_items,
                     key=lambda value: value.published_at or "",
@@ -157,10 +159,12 @@ async def main() -> None:
                         continue
                     key = item_key(item)
                     if key in run_keys:
-                        continue
-                    if options["newItemsOnly"] and key in seen_set:
+                        duplicates_skipped += 1
                         continue
                     run_keys.add(key)
+                    if options["newItemsOnly"] and key in seen_set:
+                        previously_seen_skipped += 1
+                        continue
                     unique_items.append(item)
 
                 semaphore = asyncio.Semaphore(options["concurrency"])
@@ -210,12 +214,8 @@ async def main() -> None:
                 "feeds_failed": len(failed_feeds),
                 "feed_items_found": len(feed_items),
                 "items_output": len(outputs),
-                "duplicates_skipped": len(feed_items) - len(unique_items),
-                "previously_seen_skipped": sum(
-                    1
-                    for item in feed_items
-                    if item_key(item) in seen_set
-                ),
+                "duplicates_skipped": duplicates_skipped,
+                "previously_seen_skipped": previously_seen_skipped,
                 "failed_feeds": failed_feeds,
             }
             await Actor.push_data(summary)
