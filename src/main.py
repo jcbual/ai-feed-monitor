@@ -193,16 +193,19 @@ async def main() -> None:
 
                 outputs = await asyncio.gather(*(enrich(item) for item in unique_items))
 
+            persisted_keys: list[str] = []
             if outputs:
-                await Actor.push_data(outputs)
-                charge_result = await Actor.charge(
-                    event_name="feed-item",
-                    count=len(outputs),
-                )
-                if charge_result.event_charge_limit_reached:
-                    Actor.log.info("Pay-per-event charge limit reached.")
+                for item, output in zip(unique_items, outputs):
+                    charge_result = await Actor.push_data(
+                        output,
+                        charged_event_name="feed-item",
+                    )
+                    persisted_keys.append(item_key(item))
+                    if charge_result.event_charge_limit_reached:
+                        Actor.log.info("User charge limit reached; completing the run.")
+                        break
 
-                ordered_keys = [item_key(item) for item in unique_items]
+                ordered_keys = persisted_keys
                 next_seen = list(dict.fromkeys([*ordered_keys, *seen_keys]))[
                     :MAX_SEEN_ITEMS
                 ]
@@ -213,7 +216,7 @@ async def main() -> None:
                 "feeds_requested": len(options["feedUrls"]),
                 "feeds_failed": len(failed_feeds),
                 "feed_items_found": len(feed_items),
-                "items_output": len(outputs),
+                "items_output": len(persisted_keys),
                 "duplicates_skipped": duplicates_skipped,
                 "previously_seen_skipped": previously_seen_skipped,
                 "failed_feeds": failed_feeds,

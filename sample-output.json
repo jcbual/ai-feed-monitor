@@ -1,0 +1,33 @@
+[
+  {
+    "item_id": "89c8512484b6ea06a4c447020ce655dea8097a1ddcd24a7b5aa24b098514cbcd",
+    "feed_url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "source_domain": "bbc.com",
+    "title": "Example news story",
+    "url": "https://www.bbc.com/news/articles/example",
+    "published_at": "2026-12-06T08:00:00+00:00",
+    "author": "BBC News",
+    "categories": [
+      "World"
+    ],
+    "summary": "A short description supplied by the feed.",
+    "plain_text": "The full extracted article text prepared for an AI workflow.",
+    "markdown": "# Example news story\n\nThe full extracted article text prepared for an AI workflow.",
+    "chunks": [
+      "# Example news story\n\nThe full extracted article text prepared for an AI workflow."
+    ],
+    "word_count": 10,
+    "reading_minutes": 1,
+    "content_source": "article"
+  },
+  {
+    "type": "SUMMARY",
+    "feeds_requested": 2,
+    "feeds_failed": 0,
+    "feed_items_found": 10,
+    "items_output": 9,
+    "duplicates_skipped": 1,
+    "previously_seen_skipped": 0,
+    "failed_feeds": []
+  }
+]

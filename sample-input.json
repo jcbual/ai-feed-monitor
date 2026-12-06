@@ -1,0 +1,14 @@
+{
+  "feedUrls": [
+    "https://feeds.bbci.co.uk/news/rss.xml",
+    "http://rss.cnn.com/rss/edition.rss"
+  ],
+  "newItemsOnly": false,
+  "maxItemsPerFeed": 5,
+  "fetchFullArticle": true,
+  "chunkForRag": true,
+  "chunkSize": 1500,
+  "chunkOverlap": 150,
+  "concurrency": 5,
+  "timeoutSeconds": 20
+}

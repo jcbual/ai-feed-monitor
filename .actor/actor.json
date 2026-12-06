@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "ai-feed-monitor",
-  "title": "AI Feed Monitor",
-  "description": "Monitor RSS, Atom, and JSON feeds, deduplicate new posts, extract full article Markdown, and produce AI/RAG-ready chunks.",
+  "title": "AI Feed Monitor — RSS to Markdown and RAG Chunks",
+  "description": "Monitor BBC, CNN, and other RSS/Atom/JSON feeds. Deduplicate new posts, extract full article text, and export clean Markdown and AI/RAG-ready chunks.",
   "version": "1.0",
   "buildTag": "latest",
   "meta": {
