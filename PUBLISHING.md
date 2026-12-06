@@ -71,12 +71,18 @@ automation, or access to unrelated user resources.
 - [x] Sample input and sample output files are included.
 - [x] README contains usage, pricing, output, support, and troubleshooting.
 - [x] Upload-ready icon is included.
+- [x] Store title, SEO metadata, categories, and limited permissions are configured.
+- [x] PPE events are configured at $0.003 per `feed-item` and $0.00005 per
+  `apify-actor-start`.
 - [ ] Accept Apify Store Publishing Terms.
 - [ ] Upload the icon in the Publishing tab.
-- [ ] Configure the PPE events listed above.
-- [ ] Add the sample input and sample output in the Publishing tab.
+- [ ] Add the sample output in the Publishing tab if it is not imported
+  automatically.
 - [ ] Enable the scheduled-run and API integration options as desired.
 - [ ] Publish on Store and verify `https://apify.com/nikoru/ai-feed-monitor`.
+
+The Actor is intentionally still private. Publishing it is the final manual
+account-owner action after reviewing the sample, icon, terms, and pricing.
 
 ## 6. Quality and maintenance
 
