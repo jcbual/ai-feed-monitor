@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "title": "AI-ready feed items",
+    "type": "object",
+    "properties": {
+      "item_id": {"type": "string", "description": "Stable item identifier."},
+      "feed_url": {"type": "string", "description": "Source feed URL."},
+      "source_domain": {"type": "string", "description": "Article hostname."},
+      "title": {"type": "string"},
+      "url": {"type": "string"},
+      "published_at": {"type": ["string", "null"]},
+      "author": {"type": ["string", "null"]},
+      "categories": {"type": "array", "items": {"type": "string"}},
+      "summary": {"type": "string"},
+      "plain_text": {"type": "string"},
+      "markdown": {"type": "string"},
+      "chunks": {"type": "array", "items": {"type": "string"}},
+      "word_count": {"type": "integer"},
+      "reading_minutes": {"type": "integer"},
+      "content_source": {"type": "string", "enum": ["article", "feed"]},
+      "type": {"type": "string", "description": "SUMMARY for the final run record."}
+    },
+    "additionalProperties": true
+  },
+  "views": {
+    "feed": {
+      "title": "New feed items",
+      "transformation": {},
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {"label": "Title", "format": "text"},
+          "source_domain": {"label": "Source", "format": "text"},
+          "published_at": {"label": "Published", "format": "date"},
+          "categories": {"label": "Categories", "format": "array"},
+          "word_count": {"label": "Words", "format": "number"},
+          "reading_minutes": {"label": "Read min", "format": "number"},
+          "url": {"label": "URL", "format": "link"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-feed-monitor",
+  "title": "AI Feed Monitor",
+  "description": "Monitor RSS, Atom, and JSON feeds, deduplicate new posts, extract full article Markdown, and produce AI/RAG-ready chunks.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start",
+    "generatedBy": "GitHub Copilot in VS Code"
+  },
+  "defaultMemoryMbytes": 1024,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "./CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

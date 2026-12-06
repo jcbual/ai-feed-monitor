@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI Feed Monitor output",
+  "description": "Deduplicated feed entries with clean Markdown, plain text, metadata, and RAG chunks.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "AI-ready feed items",
+      "description": "Open the default dataset to download items as JSON, CSV, or another Apify-supported format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

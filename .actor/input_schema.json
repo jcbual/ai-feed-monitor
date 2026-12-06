@@ -1,0 +1,90 @@
+{
+  "title": "AI Feed Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "feedUrls": {
+      "sectionCaption": "Feeds",
+      "sectionDescription": "Provide RSS, Atom, or JSON Feed URLs. Run the Actor on a schedule to receive only newly published items.",
+      "title": "Feed URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Public feed URLs to monitor and combine into one clean AI-ready stream.",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      },
+      "minItems": 1,
+      "prefill": [
+        "https://hnrss.org/frontpage",
+        "https://blog.apify.com/rss/"
+      ],
+      "uniqueItems": true
+    },
+    "newItemsOnly": {
+      "sectionCaption": "Monitoring",
+      "title": "New items only",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Persist seen item keys in named storage and skip items output by previous runs.",
+      "default": true
+    },
+    "maxItemsPerFeed": {
+      "title": "Maximum items per feed",
+      "type": "integer",
+      "description": "Maximum number of newest entries to process from each feed per run.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "fetchFullArticle": {
+      "sectionCaption": "AI-ready content",
+      "title": "Fetch full articles",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Download linked articles and extract clean text and Markdown. Falls back to feed content when extraction fails.",
+      "default": true
+    },
+    "chunkForRag": {
+      "title": "Create RAG chunks",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Split the extracted Markdown into stable, overlap-aware chunks.",
+      "default": true
+    },
+    "chunkSize": {
+      "title": "Chunk size",
+      "type": "integer",
+      "description": "Approximate maximum characters per RAG chunk.",
+      "default": 1500,
+      "minimum": 200,
+      "maximum": 10000
+    },
+    "chunkOverlap": {
+      "title": "Chunk overlap",
+      "type": "integer",
+      "description": "Characters copied between adjacent chunks for retrieval context.",
+      "default": 150,
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "concurrency": {
+      "sectionCaption": "Performance",
+      "title": "Article download concurrency",
+      "type": "integer",
+      "description": "Maximum concurrent full-article requests.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutSeconds": {
+      "title": "Request timeout",
+      "type": "integer",
+      "description": "Timeout for each feed and article request.",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 120
+    }
+  },
+  "required": ["feedUrls"]
+}
